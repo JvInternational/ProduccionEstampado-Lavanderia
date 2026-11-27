@@ -1,85 +1,112 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JV International — Producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
-:root{--bg:#f3f6f5;--card:#fff;--ink:#173b35;--muted:#687873;--line:#dfe8e5;--side:#101a20;--green:#08776b;--accent:#08776b;--danger:#c0392b;--shadow:0 5px 18px #153b3220;--r:13px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#192622;font-family:Inter,Segoe UI,Arial,sans-serif}
+:root{--bg:#eef3f1;--card:#fff;--ink:#132b27;--muted:#6c7d78;--line:#e2e9e6;--side:#0c1a1f;--side2:#16262c;--green:#08776b;--lime:#b8da45;--accent:#08776b;--danger:#c0392b;--shadow:0 6px 20px -4px #0f3a3022,0 2px 6px #0f3a3014;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1200px 600px at 100% -10%,#08776b08,transparent),radial-gradient(900px 500px at -10% 100%,#b8da4510,transparent);color:var(--ink);font-family:'Inter',Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.title,.sectionTitle{font-family:'Poppins','Inter',sans-serif}
 .app{display:flex;min-height:100vh}
-.side{width:230px;background:var(--side);padding:18px 14px;color:#dce6e3;position:sticky;top:0;height:100vh;overflow-y:auto}
-.logoBox{height:62px;background:#fff;border-radius:7px;padding:7px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#08776b;letter-spacing:.3px}
-.modules{display:grid;gap:4px;margin-top:16px}
-.modules button{border:0;background:none;color:#c9d2d0;text-align:left;padding:10px 11px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:600}
-.modules button.active,.modules button:hover{background:#21342f;color:#fff}
-.sideLabel{font-size:9px;letter-spacing:1.2px;color:#83938e;margin:16px 7px 6px;text-transform:uppercase}
+.side{width:236px;background:linear-gradient(180deg,var(--side),var(--side2));padding:20px 14px;color:#cfdbd7;position:sticky;top:0;height:100vh;overflow-y:auto;box-shadow:4px 0 24px #00000022}
+.logoBox{height:60px;background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #00000030}
+.logoBox img{max-height:100%;max-width:100%;object-fit:contain}
+.logoFallback{font-family:'Poppins',sans-serif;font-weight:800;color:#08776b;letter-spacing:.4px;font-size:13.5px;text-align:center;line-height:1.25}
+.brandLine{height:2px;margin:14px 2px 6px;background:linear-gradient(90deg,var(--lime),transparent)}
+.modules{display:grid;gap:4px;margin-top:6px}
+.modules button{border:0;background:none;color:#aebcb7;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;transition:background .15s,color .15s;display:flex;align-items:center;gap:8px}
+.modules button.active{background:linear-gradient(90deg,var(--green),#0a9284);color:#fff;box-shadow:0 3px 10px #08776b55}
+.modules button:not(.active):hover{background:#1e332f;color:#fff}
+.sideLabel{font-size:9.5px;letter-spacing:1.4px;color:#7f928c;margin:20px 9px 8px;text-transform:uppercase;font-weight:700}
 .nav{display:grid;gap:3px}
-.nav button{border:0;background:none;color:#c9d2d0;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px}
-.nav button.active,.nav button:hover{background:#21342f;color:#fff}
-.main{flex:1;max-width:1420px;padding:24px 26px 60px;width:100%}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap}
-.title{font-size:25px;margin:0;color:#132b27}
-.desc{font-size:13px;color:var(--muted);margin-top:3px}
-.tools{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
-.field{display:grid;gap:4px}
-.field label{font-size:10px;color:#71807c;text-transform:uppercase;letter-spacing:.35px;font-weight:700}
-.field select,.field input,.field textarea{height:36px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:0 10px;font-family:inherit;font-size:13px}
-.field textarea{height:60px;padding:8px 10px;resize:vertical}
-.btn{height:36px;border:0;border-radius:7px;padding:0 14px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font-size:13px}
-.btn.secondary{background:#e9efed;color:#294a43}
-.btn.danger{background:var(--danger)}
-.btn:disabled{opacity:.5;cursor:default}
+.nav button{border:0;background:none;color:#aebcb7;text-align:left;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13px;transition:background .15s,color .15s}
+.nav button.active{background:#21342f;color:var(--lime);font-weight:700}
+.nav button:not(.active):hover{background:#1e332f;color:#fff}
+.main{flex:1;max-width:1440px;padding:28px 30px 70px;width:100%}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
+.title{font-size:26px;margin:0;color:#0e241f;font-weight:700;letter-spacing:-.2px}
+.desc{font-size:13px;color:var(--muted);margin-top:4px}
+.tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.field{display:grid;gap:5px}
+.field label{font-size:10px;color:#7c8c87;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.field select,.field input,.field textarea{height:37px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 11px;font-family:inherit;font-size:13.5px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #08776b1f}
+.field textarea{height:64px;padding:9px 11px;resize:vertical}
+.btn{height:37px;border:0;border-radius:8px;padding:0 16px;background:linear-gradient(180deg,#0a8a7c,var(--green));color:#fff;font-weight:700;cursor:pointer;font-size:13.5px;box-shadow:0 3px 10px #08776b40;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #08776b55}
+.btn.secondary{background:#eef2f0;color:#294a43;box-shadow:none}
+.btn.secondary:hover{background:#e3e9e6}
+.btn.danger{background:linear-gradient(180deg,#d9483a,var(--danger));box-shadow:0 3px 10px #c0392b40}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
 .panel,.card,.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.panel{padding:16px;margin-bottom:15px}
-.sectionTitle{font-size:14px;margin:0 0 13px;font-weight:700}
-.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.area{padding:15px;border-left:4px solid var(--accent);cursor:pointer}
-.area b{font-size:10px;letter-spacing:.3px}
-.area .value{font:700 24px ui-monospace,Consolas;margin:9px 0}
-.note{font-size:11px;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px 0}
-.kpi{padding:15px;border-left:4px solid var(--accent)}
-.kpi .klabel{font-size:10px;color:#71807c;text-transform:uppercase;letter-spacing:.35px;font-weight:700}
-.kpi .value{font:700 23px ui-monospace,Consolas;margin-top:8px}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:10px;font-size:12px}
-.bar .val{font:600 12px ui-monospace,Consolas;text-align:right}
-.track{height:7px;background:#e8efed;border-radius:10px;overflow:hidden}
-.fill{height:100%;border-radius:10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.panel{padding:18px 19px;margin-bottom:16px}
+.sectionTitle{font-size:14.5px;margin:0 0 14px;font-weight:700;color:#0e241f;display:flex;align-items:center;gap:8px}
+.sectionTitle::before{content:'';width:4px;height:14px;border-radius:3px;background:var(--accent,var(--green))}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.area{padding:17px;border:1px solid var(--line);border-left:5px solid var(--accent);cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.area::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent)10,transparent 60%);pointer-events:none}
+.area:hover{transform:translateY(-3px);box-shadow:0 10px 24px -6px #0f3a3033}
+.area b{font-size:10.5px;letter-spacing:.4px;color:var(--accent)}
+.area .value{font:800 26px 'Poppins',ui-monospace,Consolas;margin:10px 0 2px;color:#0e241f}
+.note{font-size:11.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.kpi{padding:16px 17px;border:1px solid var(--line);border-left:5px solid var(--accent);transition:transform .15s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .klabel{font-size:10.5px;color:#7c8c87;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.kpi .value{font:800 24px 'Poppins',ui-monospace,Consolas;margin-top:9px;color:#0e241f}
+.bars{display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:11px;font-size:12.5px}
+.bar .val{font:700 12px ui-monospace,Consolas;text-align:right;color:#0e241f}
+.track{height:8px;background:#eef2f0;border-radius:10px;overflow:hidden}
+.fill{height:100%;border-radius:10px;background-image:linear-gradient(90deg,currentColor,currentColor)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chart{height:260px}
-.tableWrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:9px}
-table.t{border-collapse:collapse;width:100%;font-size:12px}
-table.t th{position:sticky;top:0;background:#f5f8f7;padding:9px;text-align:left;white-space:nowrap;cursor:pointer;font-weight:700}
+.tableWrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:10px}
+table.t{border-collapse:collapse;width:100%;font-size:12.5px}
+table.t th{position:sticky;top:0;background:#f3f7f5;padding:10px;text-align:left;white-space:nowrap;cursor:pointer;font-weight:700;color:#1f3832;border-bottom:1px solid var(--line)}
 table.t th:hover{color:var(--green)}
-table.t td{padding:8px 9px;border-top:1px solid #edf1f0;white-space:nowrap}
+table.t td{padding:9px 10px;border-top:1px solid #edf1f0;white-space:nowrap}
 table.t td.num{text-align:right;font:600 12px ui-monospace,Consolas}
-table.t tbody tr:hover{background:#f8fbfa}
-.empty{padding:28px;text-align:center;color:var(--muted)}
-.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+table.t tbody tr:nth-child(even){background:#fafcfb}
+table.t tbody tr:hover{background:#eef6f3}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
 .formRow{display:flex;gap:10px;align-items:end}
 .formRow .field{flex:1}
-.addBtn{height:36px;width:36px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;font-size:17px;color:var(--green);line-height:1}
-.msg{font-size:12.5px;padding:9px 12px;border-radius:8px;margin-bottom:12px}
-.msg.ok{background:#e8f6ef;color:#1d6b4a}
-.msg.err{background:#fcebe9;color:#a3372a}
+.addBtn{height:37px;width:37px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:18px;color:var(--green);line-height:1;transition:background .15s}
+.addBtn:hover{background:#eef6f3}
+.msg{font-size:13px;padding:10px 13px;border-radius:9px;margin-bottom:13px;font-weight:600}
+.msg.ok{background:#e4f5ec;color:#1d6b4a;border:1px solid #bfe6d2}
+.msg.err{background:#fcebe9;color:#a3372a;border:1px solid #f3c7c0}
 .rowActions{display:flex;gap:6px}
-.rowActions button{border:0;background:#eef3f1;border-radius:6px;padding:5px 9px;font-size:11px;cursor:pointer;font-weight:600}
+.rowActions button{border:0;background:#eef3f1;border-radius:7px;padding:6px 10px;font-size:11px;cursor:pointer;font-weight:700;transition:background .15s}
+.rowActions button:hover{background:#dfeae5}
 .rowActions button.danger{background:#fbe6e3;color:var(--danger)}
-.catTabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.catTabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
-.catTabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
-.catList{display:grid;gap:6px}
-.catItem{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px}
-.catItem.inactive{opacity:.5}
-.toggle{border:0;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}
-.toggle.on{background:#e8f6ef;color:#1d6b4a}
+.rowActions button.danger:hover{background:#f6d2cc}
+.catTabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.catTabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-weight:600;color:#3a4e48;transition:all .15s}
+.catTabs button:hover{border-color:var(--green)}
+.catTabs button.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 8px #08776b40}
+.catList{display:grid;gap:7px}
+.catItem{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:13px;transition:background .15s}
+.catItem:hover{background:#fafcfb}
+.catItem.inactive{opacity:.55}
+.toggle{border:0;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.toggle.on{background:#e4f5ec;color:#1d6b4a}
 .toggle.off{background:#f1f1f1;color:#777}
-@media(max-width:1100px){.side{width:190px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:1100px){.side{width:196px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.app{display:block}.side{width:100%;height:auto;position:static}.main{padding:14px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr}.top{display:block}}
 </style></head>
 <body><div class="app">
 <aside class="side">
-  <div class="logoBox">JV INTERNATIONAL</div>
+  <div class="logoBox">
+    <img src="Logo_JV International.png" alt="JV International"
+      onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;logoFallback&quot;>JV<br>INTERNATIONAL</div>'">
+  </div>
+  <div class="brandLine"></div>
   <div class="modules" id="modules"></div>
   <div class="sideLabel" id="subNavLabel">Área</div>
   <div class="nav" id="nav"></div>
@@ -101,11 +128,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwz3o2OvH6kJwGzFnPDUZMh
 const CFG = {
  Estampado:{title:'Estampado',value:'TOTAL',metric:'Piezas trabajadas',accent:'#08776b',
    fields:['FECHA','NO. WO','ESTILO','CANT. COLORES','TIPO DE PRENDA','TIPO DE HIT','NO. MAQUINA','TOTAL','ESPECIALIDAD','TIEMPO MUERTO (MINS)','MOTIVO'],
-   catalogByField:{'NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda','TIPO DE HIT':'TipoHit','ESPECIALIDAD':'Especialidad','MOTIVO':'Motivo'},
+   catalogByField:{'ESTILO':'Estilo','NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda','TIPO DE HIT':'TipoHit','ESPECIALIDAD':'Especialidad','MOTIVO':'Motivo'},
    groups:['NO. MAQUINA','TIPO DE PRENDA','TIPO DE HIT','ESPECIALIDAD'],down:true},
  Neck:{title:'Neck',value:'TOTAL',metric:'Total de piezas',accent:'#3c6e8f',
    fields:['FECHA','NO. WO','ESTILO','TIPO DE PRENDA','NO. MAQUINA','TOTAL','COMENTARIOS'],
-   catalogByField:{'NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda'},
+   catalogByField:{'ESTILO':'Estilo','NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda'},
    groups:['NO. MAQUINA','TIPO DE PRENDA']},
  Cuadros:{title:'Cuadros',value:'CANT. CUADROS',metric:'Total de cuadros',accent:'#4a55a8',
    fields:['FECHA','NO. WO','CANT. CUADROS','PROCESO','ESPECIALIDAD','DEPT'],
@@ -113,11 +140,11 @@ const CFG = {
    groups:['PROCESO','ESPECIALIDAD','DEPT']},
  Empaque:{title:'Empaque',value:'TOTAL',metric:'Total de piezas',accent:'#c9762f',
    fields:['FECHA','NO. WO','ESTILO','TIPO DE PRENDA','TIPO DE EMPAQUE','TOTAL','TIEMPO MUERTO','MOTIVO'],
-   catalogByField:{'TIPO DE PRENDA':'TipoPrenda','TIPO DE EMPAQUE':'TipoEmpaque','MOTIVO':'Motivo'},
+   catalogByField:{'ESTILO':'Estilo','TIPO DE PRENDA':'TipoPrenda','TIPO DE EMPAQUE':'TipoEmpaque','MOTIVO':'Motivo'},
    groups:['TIPO DE EMPAQUE','TIPO DE PRENDA'],down:true},
  Ejemplos:{title:'Ejemplos',value:'PRENDAS',metric:'Prendas',accent:'#8a5cb0',
    fields:['FECHA','CLIENTE','NO. FOLDER','ESTILO','CUADROS','TIENDA','TIPO DE HIT','PRENDAS','DEPTO','ESPECIALIDAD','NOTAS'],
-   catalogByField:{'CLIENTE':'Cliente','TIENDA':'Tienda','TIPO DE HIT':'TipoHit','DEPTO':'Departamento','ESPECIALIDAD':'Especialidad'},
+   catalogByField:{'ESTILO':'Estilo','CLIENTE':'Cliente','TIENDA':'Tienda','TIPO DE HIT':'TipoHit','DEPTO':'Departamento','ESPECIALIDAD':'Especialidad'},
    groups:['DEPTO','CLIENTE','TIENDA','ESPECIALIDAD']},
  Lavanderia:{title:'Lavandería',value:'CANTIDAD DE PIEZAS',metric:'Cantidad de piezas',accent:'#3f7d3a',
    fields:['FECHA','NO. WO','TIPO DE PRENDA','TIPO DE PROCESO','COLOR','CANTIDAD DE PIEZAS','NO. MAQUINA','TOTAL KGS','HORA DE COMIENZO','HORA DE TERMINADO','TIEMPO MUERTO (MINS)','MOTIVO','COMENTARIOS'],
@@ -131,8 +158,8 @@ const NUM_FIELDS = new Set(['CANT. COLORES','TOTAL','TIEMPO MUERTO (MINS)','TIEM
 const DATE_FIELDS = new Set(['FECHA']);
 const TIME_FIELDS = new Set(['HORA DE COMIENZO','HORA DE TERMINADO']);
 const TEXTAREA_FIELDS = new Set(['COMENTARIOS','NOTAS']);
-const CATALOG_TYPES = ['Maquina','TipoPrenda','TipoHit','Especialidad','Motivo','Proceso','Departamento','TipoEmpaque','TipoProceso','Color','Cliente','Tienda'];
-const CATALOG_LABELS = {Maquina:'Máquinas',TipoPrenda:'Tipos de prenda',TipoHit:'Tipos de hit',Especialidad:'Especialidades',Motivo:'Motivos de tiempo muerto',Proceso:'Procesos (Cuadros)',Departamento:'Departamentos',TipoEmpaque:'Tipos de empaque',TipoProceso:'Tipos de proceso (Lavandería)',Color:'Colores',Cliente:'Clientes',Tienda:'Tiendas'};
+const CATALOG_TYPES = ['Estilo','Maquina','TipoPrenda','TipoHit','Especialidad','Motivo','Proceso','Departamento','TipoEmpaque','TipoProceso','Color','Cliente','Tienda'];
+const CATALOG_LABELS = {Estilo:'Estilos',Maquina:'Máquinas',TipoPrenda:'Tipos de prenda',TipoHit:'Tipos de hit',Especialidad:'Especialidades',Motivo:'Motivos de tiempo muerto',Proceso:'Procesos (Cuadros)',Departamento:'Departamentos',TipoEmpaque:'Tipos de empaque',TipoProceso:'Tipos de proceso (Lavandería)',Color:'Colores',Cliente:'Clientes',Tienda:'Tiendas'};
 
 /* ============================================================
    ESTADO
