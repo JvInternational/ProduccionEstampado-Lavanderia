@@ -1,126 +1,122 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JV International — Producción</title>
+<script src="jv-fast.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
-:root{--bg:#eef3f1;--card:#fff;--ink:#132b27;--muted:#6c7d78;--line:#e2e9e6;--side:#0c1a1f;--side2:#16262c;--green:#08776b;--lime:#b8da45;--accent:#08776b;--danger:#c0392b;--shadow:0 6px 20px -4px #0f3a3022,0 2px 6px #0f3a3014;--r:14px}
+:root{--nav:#0d1b22;--nav2:#173a35;--teal:#08776b;--bg:#f3f6f5;--card:#fff;--text:#18312d;--muted:#72817e;--line:#dfe7e4;--bad:#b42318;--lime:#b8da45;--r:14px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);background-image:radial-gradient(1200px 600px at 100% -10%,#08776b08,transparent),radial-gradient(900px 500px at -10% 100%,#b8da4510,transparent);color:var(--ink);font-family:'Inter',Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,.title,.sectionTitle{font-family:'Poppins','Inter',sans-serif}
-.app{display:flex;min-height:100vh}
-.side{width:236px;background:linear-gradient(180deg,var(--side),var(--side2));padding:20px 14px;color:#cfdbd7;position:sticky;top:0;height:100vh;overflow-y:auto;box-shadow:4px 0 24px #00000022}
-.logoBox,.brand{height:60px;background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #00000030}
-.logoBox img{max-height:100%;max-width:100%;object-fit:contain}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Poppins','Inter',sans-serif}
+button,input,select,textarea{font:inherit}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{padding:18px 13px;color:#dbe7e4}
+.brand{height:64px;border-radius:8px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.brand img{display:block;width:100%;max-width:190px;max-height:52px;height:auto;object-fit:contain}
 .logoFallback{font-family:'Poppins',sans-serif;font-weight:800;color:#08776b;letter-spacing:.4px;font-size:13.5px;text-align:center;line-height:1.25}
-.brandLine{height:2px;margin:14px 2px 6px;background:linear-gradient(90deg,var(--lime),transparent)}
-.modules{display:grid;gap:4px;margin-top:6px}
-.modules button{border:0;background:none;color:#aebcb7;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;transition:background .15s,color .15s;display:flex;align-items:center;gap:8px}
-.modules button.active{background:linear-gradient(90deg,var(--green),#0a9284);color:#fff;box-shadow:0 3px 10px #08776b55}
-.modules button:not(.active):hover{background:#1e332f;color:#fff}
-.sideLabel,.group{font-size:9.5px;letter-spacing:1.4px;color:#7f928c;margin:20px 9px 8px;text-transform:uppercase;font-weight:700}
-.nav{display:grid;gap:3px}
-.nav button{border:0;background:none;color:#aebcb7;text-align:left;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13px;transition:background .15s,color .15s}
-.nav button.active{background:#21342f;color:var(--lime);font-weight:700}
-.nav button:not(.active):hover{background:#1e332f;color:#fff}
-.main{flex:1;max-width:1440px;padding:28px 30px 70px;width:100%}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
-.title{font-size:26px;margin:0;color:#0e241f;font-weight:700;letter-spacing:-.2px}
-.desc{font-size:13px;color:var(--muted);margin-top:4px}
-.tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.group{font-size:9px;color:#6f8380;letter-spacing:.14em;margin:14px 7px 7px;text-transform:uppercase;font-weight:700}
+aside nav{display:grid;gap:2px}
+aside nav a{display:block;color:#c9d7d4;text-decoration:none;padding:9px 11px;border-radius:7px;margin:1px 0;font-size:13px;cursor:pointer}
+main{padding:22px 26px 70px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.top h1{margin:0}
+.top p{margin:4px 0 0}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card{background:var(--card);overflow:hidden;margin-bottom:16px}
+.card.area{overflow:visible}
+.head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.head p{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.body{padding:17px 18px}
+form.body{padding:17px 18px}
 .field{display:grid;gap:5px}
-.field label{font-size:10px;color:#7c8c87;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
-.field select,.field input,.field textarea{height:37px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 11px;font-family:inherit;font-size:13.5px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
-.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #08776b1f}
-.field textarea{height:64px;padding:9px 11px;resize:vertical}
-.btn{height:37px;border:0;border-radius:8px;padding:0 16px;background:linear-gradient(180deg,#0a8a7c,var(--green));color:#fff;font-weight:700;cursor:pointer;font-size:13.5px;box-shadow:0 3px 10px #08776b40;transition:transform .1s,box-shadow .1s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #08776b55}
-.btn.secondary{background:#eef2f0;color:#294a43;box-shadow:none}
-.btn.secondary:hover{background:#e3e9e6}
-.btn.danger{background:linear-gradient(180deg,#d9483a,var(--danger));box-shadow:0 3px 10px #c0392b40}
-.btn:disabled{opacity:.5;cursor:default;transform:none}
-.panel,.card,.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.panel{padding:18px 19px;margin-bottom:16px}
-.sectionTitle{font-size:14.5px;margin:0 0 14px;font-weight:700;color:#0e241f;display:flex;align-items:center;gap:8px}
-.sectionTitle::before{content:'';width:4px;height:14px;border-radius:3px;background:var(--accent,var(--green))}
+.field label{display:block;font-size:10px;font-weight:800;color:#536661;margin-bottom:0;text-transform:uppercase;letter-spacing:.3px}
+input,select,textarea{width:100%;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text)}
+input,select{height:38px}
+textarea{height:64px;padding:9px 11px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus{outline:3px solid #08776b25;border-color:var(--teal)}
+input[readonly]{background:#f5f8f7}
+.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.formRow{display:flex;gap:9px;align-items:end}
+.formRow .field{flex:1}
+.addBtn{height:38px;width:38px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;font-size:17px;color:var(--teal);line-height:1;flex:none}
+.addBtn:hover{background:#eef6f3}
+button{border:0;border-radius:7px;padding:10px 14px;font-weight:750;cursor:pointer}
+.light{background:#e7eeec;color:#294640}
+.primary{background:var(--teal);color:#fff}
+.danger{background:#fbe6e3;color:var(--bad)}
+.small{padding:6px 10px;font-size:11.5px;font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msg{padding:10px 13px;border-radius:9px;margin:0 0 13px;font-size:13px;font-weight:700}
+.msg.error{background:#fff1f1;color:var(--bad);border:1px solid #ffd4d4}
+.msg.success{background:#edfdf5;color:var(--teal);border:1px solid #b7ead7}
+.status{font-size:12px;color:var(--muted);white-space:nowrap}
+.status.ok{color:var(--teal);font-weight:700}
 .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.area{padding:17px;border:1px solid var(--line);border-left:5px solid var(--accent);cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
-.area::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent)10,transparent 60%);pointer-events:none}
-.area:hover{transform:translateY(-3px);box-shadow:0 10px 24px -6px #0f3a3033}
+.area{padding:17px;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;cursor:pointer;transition:transform .15s,box-shadow .15s;background:#fff;box-shadow:0 5px 14px #173a3510}
+.area:hover{transform:translateY(-3px);box-shadow:0 10px 22px -6px #0f3a3033}
 .area b{font-size:10.5px;letter-spacing:.4px;color:var(--accent)}
 .area .value{font:800 26px 'Poppins',ui-monospace,Consolas;margin:10px 0 2px;color:#0e241f}
 .note{font-size:11.5px;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
-.kpi{padding:16px 17px;border:1px solid var(--line);border-left:5px solid var(--accent);transition:transform .15s}
-.kpi:hover{transform:translateY(-2px)}
-.kpi .klabel,.kpi .label{font-size:10.5px;color:#7c8c87;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
-.kpi .value{font:800 24px 'Poppins',ui-monospace,Consolas;margin-top:9px;color:#0e241f}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:#f7faf9;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:9px;padding:14px 16px}
+.kpi .lab{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.kpi .val{font-size:22px;font-weight:850;margin-top:6px;color:#0b2926;font-family:'Poppins','Inter',sans-serif}
 .bars{display:grid;gap:11px}
 .barRow{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:11px;font-size:12.5px}
 .barRow .val{font:700 12px ui-monospace,Consolas;text-align:right;color:#0e241f}
-.track{height:8px;background:#eef2f0;border-radius:10px;overflow:hidden}
-.fill{height:100%;border-radius:10px;background-image:linear-gradient(90deg,currentColor,currentColor)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.track{height:8px;background:#eef2f0;border-radius:99px;overflow:hidden}
+.trackfill{height:100%;border-radius:99px}
 .chart{height:260px}
-.tableWrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:10px}
-table.t{border-collapse:collapse;width:100%;font-size:12.5px}
-table.t th{position:sticky;top:0;background:#f3f7f5;padding:10px;text-align:left;white-space:nowrap;cursor:pointer;font-weight:700;color:#1f3832;border-bottom:1px solid var(--line)}
-table.t th:hover{color:var(--green)}
-table.t td{padding:9px 10px;border-top:1px solid #edf1f0;white-space:nowrap}
-table.t td.num{text-align:right;font:600 12px ui-monospace,Consolas}
-table.t tbody tr:nth-child(even){background:#fafcfb}
-table.t tbody tr:hover{background:#eef6f3}
-.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
-.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.formRow{display:flex;gap:10px;align-items:end}
-.formRow .field{flex:1}
-.addBtn{height:37px;width:37px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:18px;color:var(--green);line-height:1;transition:background .15s}
-.addBtn:hover{background:#eef6f3}
-.msg{font-size:13px;padding:10px 13px;border-radius:9px;margin-bottom:13px;font-weight:600}
-.msg.ok{background:#e4f5ec;color:#1d6b4a;border:1px solid #bfe6d2}
-.msg.err{background:#fcebe9;color:#a3372a;border:1px solid #f3c7c0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wrap{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-bottom:1px solid #edf2f0;font-size:12.5px;text-align:left;white-space:nowrap}
+th{font-size:9.5px;background:#f5f8f7;color:#596b67;cursor:pointer}
+th:hover{color:var(--teal)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
 .rowActions{display:flex;gap:6px}
-.rowActions button{border:0;background:#eef3f1;border-radius:7px;padding:6px 10px;font-size:11px;cursor:pointer;font-weight:700;transition:background .15s}
-.rowActions button:hover{background:#dfeae5}
-.rowActions button.danger{background:#fbe6e3;color:var(--danger)}
-.rowActions button.danger:hover{background:#f6d2cc}
-.catTabs,.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-.catTabs button,.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-weight:600;color:#3a4e48;transition:all .15s}
-.catTabs button:hover,.tabs button:hover{border-color:var(--green)}
-.catTabs button.active,.tabs button.on{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 8px #08776b40}
-.catList{display:grid;gap:7px}
-.catItem{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:13px;transition:background .15s}
-.catItem:hover{background:#fafcfb}
+.tabRow{display:flex;flex-wrap:wrap;gap:7px}
+.adminGrid{display:grid;grid-template-columns:230px 1fr;gap:0}
+.catNav{padding:16px 10px;border-right:1px solid var(--line)}
+.catNav .group{margin:14px 6px 5px}
+.catNav .group:first-child{margin-top:2px}
+.catNav nav a{font-size:12.5px;padding:7px 10px}
+.catNav nav a.active{background:var(--teal);color:#fff;font-weight:700}
+.catNav nav a:hover:not(.active){background:#eef6f3;color:#18312d}
+.catBody{padding:17px 19px}
+.catList{display:grid;gap:7px;margin-top:14px}
+.catItem{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:13px}
 .catItem.inactive{opacity:.55}
 .toggle{border:0;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer}
 .toggle.on{background:#e4f5ec;color:#1d6b4a}
 .toggle.off{background:#f1f1f1;color:#777}
-.status{font-size:11.5px;font-weight:700;color:#0b5f55;white-space:nowrap}
-@media(max-width:1100px){.side{width:196px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.app{display:block}.side{width:100%;height:auto;position:static}.main{padding:14px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr}.top{display:block}}
+@media(max-width:1100px){.areas,.kpis,.two,.formGrid{grid-template-columns:1fr 1fr}.adminGrid{grid-template-columns:190px 1fr}}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.brand{width:190px;margin:0}.group{display:none}aside nav{display:flex;flex-direction:row;gap:4px;overflow:auto}aside nav a{white-space:nowrap}main{padding:14px}}
+@media(max-width:700px){.top{display:block}.areas,.kpis,.two,.formGrid,.adminGrid{grid-template-columns:1fr}.catNav{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 <link rel="stylesheet" href="jv-pro.css"></head>
 <body><div class="app">
-<aside class="side">
-  <div class="logoBox brand">
+<aside>
+  <div class="brand">
     <img src="Logo_JV International.png" alt="JV International"
       onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;logoFallback&quot;>JV<br>INTERNATIONAL</div>'">
   </div>
-  <div class="brandLine"></div>
-  <div class="modules" id="modules"></div>
-  <div class="sideLabel group" id="subNavLabel">Área</div>
-  <div class="nav" id="nav"></div>
+  <div class="group">Módulos</div>
+  <nav id="modules"></nav>
+  <div class="group" id="subNavLabel">Área</div>
+  <nav id="nav"></nav>
 </aside>
-<main id="view" class="main"></main>
+<main><div id="view"></div></main>
 </div>
 
 <script>
 'use strict';
 /* ============================================================
-   CONFIGURACIÓN — pega aquí la URL /exec de tu Web App de Apps
-   Script (Implementar > Nueva implementación > Aplicación web).
+   CONFIGURACIÓN — URL /exec de tu Web App de Apps Script.
 ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwz3o2OvH6kJwGzFnPDUZMhP08kElbwLlXojLQNlYXTMQhMaZT6A3q0KZLlLi3CgSTt/exec';
 
@@ -160,28 +156,35 @@ const NUM_FIELDS = new Set(['CANT. COLORES','TOTAL','TIEMPO MUERTO (MINS)','TIEM
 const DATE_FIELDS = new Set(['FECHA']);
 const TIME_FIELDS = new Set(['HORA DE COMIENZO','HORA DE TERMINADO']);
 const TEXTAREA_FIELDS = new Set(['COMENTARIOS','NOTAS']);
-const CATALOG_TYPES = [
-  'Estilo','Maquina','TipoHit','Especialidad','Proceso','Departamento','TipoEmpaque','TipoProceso','Color','Cliente','Tienda',
-  'TipoPrenda_Estampado','TipoPrenda_Neck','TipoPrenda_Empaque','TipoPrenda_Lavanderia',
-  'Motivo_Estampado','Motivo_Empaque','Motivo_Lavanderia'
+
+// Catálogos administrados, agrupados para que Administración se vea
+// seccionado por área en vez de una sola lista revuelta.
+const CAT_GROUPS = [
+  {label:'Generales', types:['Estilo','Maquina','Color','Cliente','Tienda','Departamento','TipoEmpaque']},
+  {label:'Estampado', types:['TipoHit','Especialidad','TipoPrenda_Estampado','Motivo_Estampado']},
+  {label:'Neck', types:['TipoPrenda_Neck']},
+  {label:'Cuadros', types:['Proceso']},
+  {label:'Empaque', types:['TipoPrenda_Empaque','Motivo_Empaque']},
+  {label:'Lavandería', types:['TipoProceso','TipoPrenda_Lavanderia','Motivo_Lavanderia']}
 ];
+const CATALOG_TYPES = CAT_GROUPS.flatMap(g=>g.types);
 const CATALOG_LABELS = {
   Estilo:'Estilos',Maquina:'Máquinas',TipoHit:'Tipos de hit',Especialidad:'Especialidades',
-  Proceso:'Procesos (Cuadros)',Departamento:'Departamentos',TipoEmpaque:'Tipos de empaque',
-  TipoProceso:'Tipos de proceso (Lavandería)',Color:'Colores',Cliente:'Clientes',Tienda:'Tiendas',
-  TipoPrenda_Estampado:'Tipos de prenda — Estampado',TipoPrenda_Neck:'Tipos de prenda — Neck',
-  TipoPrenda_Empaque:'Tipos de prenda — Empaque',TipoPrenda_Lavanderia:'Tipos de prenda — Lavandería',
-  Motivo_Estampado:'Motivos de tiempo muerto — Estampado',Motivo_Empaque:'Motivos de tiempo muerto — Empaque',
-  Motivo_Lavanderia:'Motivos de tiempo muerto — Lavandería'
+  Proceso:'Procesos',Departamento:'Departamentos',TipoEmpaque:'Tipos de empaque',
+  TipoProceso:'Tipos de proceso',Color:'Colores',Cliente:'Clientes',Tienda:'Tiendas',
+  TipoPrenda_Estampado:'Tipos de prenda',TipoPrenda_Neck:'Tipos de prenda',
+  TipoPrenda_Empaque:'Tipos de prenda',TipoPrenda_Lavanderia:'Tipos de prenda',
+  Motivo_Estampado:'Motivos de tiempo muerto',Motivo_Empaque:'Motivos de tiempo muerto',
+  Motivo_Lavanderia:'Motivos de tiempo muerto'
 };
 
 /* ============================================================
    ESTADO
 ============================================================ */
 let DATA = {}, CATALOGS = {}, CATALOGS_ALL = {};
-let MODULE = 'Dashboard', AREA = 'General', CAT_TYPE = 'Maquina';
+let MODULE = 'Dashboard', AREA = 'General', CAT_TYPE = CATALOG_TYPES[0];
 let DB_FILTER = {}, EDIT_FOLIO = {};
-let CHART = null;
+let CHART = null, CONNECTED = false;
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>Number.isFinite(Number(v))?Number(v):0;
@@ -205,7 +208,16 @@ function apiPost(payload){
 }
 function loadAll(){
   return Promise.all([apiGet('data'), apiGet('catalogs'), apiGet('catalogs_all')])
-    .then(([data, cats, catsAll])=>{ DATA=data; CATALOGS=cats; CATALOGS_ALL=catsAll; });
+    .then(([data, cats, catsAll])=>{ DATA=data; CATALOGS=cats; CATALOGS_ALL=catsAll; CONNECTED=true; })
+    .catch(err=>{ CONNECTED=false; throw err; });
+}
+
+/* ============================================================
+   ENCABEZADO COMPARTIDO
+============================================================ */
+function topBar(title, desc, extra){
+  const st = CONNECTED ? '<span class="status ok">● Conectado</span>' : '<span class="status">● Conectando…</span>';
+  return `<div class="top"><div><h1>${esc(title)}</h1><p>${desc}</p></div><div class="tools">${extra||''}${st}</div></div>`;
 }
 
 /* ============================================================
@@ -214,7 +226,7 @@ function loadAll(){
 function modulesNav(){
   const mods = ['Captura','Dashboard','Base de datos','Administración'];
   document.getElementById('modules').innerHTML = mods.map(m=>
-    `<button class="${MODULE===m?'active':''}" onclick="setModule('${m}')">${m}</button>`).join('');
+    `<a class="${MODULE===m?'active':''}" onclick="setModule('${m}')">${m}</a>`).join('');
   document.getElementById('subNavLabel').style.display = MODULE==='Administración' ? 'none':'block';
   renderNav();
 }
@@ -230,7 +242,7 @@ function renderNav(){
   if(MODULE==='Administración'){ el.innerHTML=''; return; }
   let items = DEPTS.slice();
   if(MODULE==='Dashboard') items = ['General', ...items];
-  el.innerHTML = items.map(d=>`<button class="${AREA===d?'active':''}" onclick="setArea('${d}')">${d==='Lavanderia'?'Lavandería':d}</button>`).join('');
+  el.innerHTML = items.map(d=>`<a class="${AREA===d?'active':''}" onclick="setArea('${d}')">${d==='Lavanderia'?'Lavandería':d}</a>`).join('');
 }
 function setArea(d){ AREA=d; renderNav(); render(); }
 function render(){
@@ -291,15 +303,18 @@ function quickAddCatalog(tipo, selectId){
 function renderCaptura(){
   const c = CFG[AREA];
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Captura — ${c.title}</h1><p class="desc">Completa el formulario y guarda. El registro queda disponible de inmediato en el Dashboard y la Base de datos.</p></div><span class="status">● Captura en vivo</span></div>
-    <div id="captMsg"></div>
-    <div class="panel form">
-      <div class="formGrid" id="captForm">${c.fields.map((f,i)=>fieldControl(AREA,f,f==='FECHA'?todayISO():'',i)).join('')}</div>
-      <div style="margin-top:16px;display:flex;gap:10px">
-        <button class="btn primary" onclick="submitCaptura()">Guardar captura</button>
-        <button class="btn secondary" onclick="renderCaptura()">Limpiar</button>
-      </div>
-    </div>`;
+    ${topBar('Captura — '+c.title, 'Completa el formulario y guarda. El registro queda disponible de inmediato en el Dashboard y la Base de datos.')}
+    <section class="card">
+      <div class="head"><h2>Formulario de captura</h2></div>
+      <form class="body" onsubmit="return false" id="captForm">
+        <div id="captMsg"></div>
+        <div class="formGrid" id="captFields">${c.fields.map((f,i)=>fieldControl(AREA,f,f==='FECHA'?todayISO():'',i)).join('')}</div>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <button class="primary" onclick="submitCaptura()">Guardar captura</button>
+          <button type="button" class="light" onclick="renderCaptura()">Limpiar</button>
+        </div>
+      </form>
+    </section>`;
 }
 function submitCaptura(){
   const fields = readForm(AREA, 'f_');
@@ -313,7 +328,6 @@ function submitCaptura(){
   apiPost({action:'create', section:AREA, fields}).then(res=>{
     if(res.error){ msg.innerHTML = `<div class="msg error">${esc(res.error)}</div>`; return; }
     loadAll().then(()=>{
-      msg.innerHTML = `<div class="msg success">Registro guardado (folio ${res.folio}).</div>`;
       const keepDate = fields['FECHA'];
       renderCaptura();
       document.getElementById('captMsg').innerHTML = `<div class="msg success">Registro guardado (folio ${res.folio}).</div>`;
@@ -328,25 +342,23 @@ function submitCaptura(){
 function downtime(rs){ return rs.reduce((s,r)=>s+num(r['TIEMPO MUERTO (MINS)'])+num(r['TIEMPO MUERTO']),0); }
 function group(rs,key,value){ let m={}; rs.forEach(r=>{ let k=empty(r[key])?(EMPTY[key]||'Sin información'):String(r[key]).trim(); m[k]=(m[k]||0)+num(r[value]); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
 function downGroup(rs,key){ let m={}; rs.forEach(r=>{ let v=num(r['TIEMPO MUERTO (MINS)'])+num(r['TIEMPO MUERTO']); if(v){ let k=empty(r[key])?(EMPTY[key]||'Sin información'):String(r[key]).trim(); m[k]=(m[k]||0)+v; } }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
-function bars(a,color,timeMode){ let mx=a[0]?.[1]||1; return `<div class="bars">${a.slice(0,10).map(([k,v])=>`<div class="barRow"><div>${esc(k)}</div><div class="track"><div class="fill" style="width:${v/mx*100}%;background:${color}"></div></div><div class="val">${timeMode?time(v):fmt(v)}</div></div>`).join('')||'<div class="empty">Sin datos</div>'}</div>`; }
+function bars(a,color,timeMode){ let mx=a[0]?.[1]||1; return `<div class="bars">${a.slice(0,10).map(([k,v])=>`<div class="barRow"><div>${esc(k)}</div><div class="track"><div class="trackfill" style="width:${v/mx*100}%;background:${color}"></div></div><div class="val">${timeMode?time(v):fmt(v)}</div></div>`).join('')||'<div class="empty">Sin datos</div>'}</div>`; }
 function lastDate(){ let all=DEPTS.flatMap(d=>(DATA[d]||[]).map(r=>dateKey(r.FECHA)).filter(Boolean)); return all.length?dateFmt(all.sort().at(-1)):'—'; }
 
 function renderGeneral(){
   const s = DEPTS.map(d=>{ const r=DATA[d]||[], c=CFG[d]; return {d,r,c,total:sum(r,c.value),down:downtime(r)}; });
   const prod = [...s].sort((a,b)=>b.total-a.total);
   const dw = [...s].sort((a,b)=>b.down-a.down);
-  const td = s.reduce((z,x)=>z+x.down,0);
   const all = s.flatMap(x=>x.r);
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Dashboard de Producción</h1><p class="desc">Datos en vivo, capturados desde la web.</p></div>
-      <div class="tools"><span class="status">● ${fmt(all.length)} registros vivos</span><button class="btn secondary" onclick="refresh()">↻ Actualizar</button></div></div>
-    <section class="panel"><h2 class="sectionTitle">Áreas de producción</h2><div class="areas">${s.map(x=>`<article class="card area" style="--accent:${x.c.accent}" onclick="setModule('Dashboard');setArea('${x.d}')"><b>${x.c.title.toUpperCase()}</b><div class="value">${fmt(x.total)}</div><div class="note">${fmt(x.r.length)} registros</div></article>`).join('')}</div></section>
+    ${topBar('Dashboard de Producción', 'Datos en vivo, capturados desde la web.', `<button class="light small" onclick="refresh()">↻ Actualizar</button>`)}
+    <section class="card"><div class="head"><h2>Áreas de producción</h2><p>Último registro: ${esc(lastDate())}</p></div>
+      <div class="body"><div class="areas">${s.map(x=>`<div class="area" style="--accent:${x.c.accent}" onclick="setModule('Dashboard');setArea('${x.d}')"><b>${x.c.title.toUpperCase()}</b><div class="value">${fmt(x.total)}</div><div class="note">${fmt(x.r.length)} registros</div></div>`).join('')}</div></div></section>
     <div class="two">
-      <section class="panel"><h2 class="sectionTitle">Producción total por área</h2>${bars(prod.map(x=>[x.c.title,x.total]),'#08776b')}</section>
-      <section class="panel"><h2 class="sectionTitle">Tiempo muerto por área</h2>${bars(dw.map(x=>[x.c.title,x.down]),'#c0392b',true)}</section>
+      <section class="card"><div class="head"><h2>Producción total por área</h2></div><div class="body">${bars(prod.map(x=>[x.c.title,x.total]),'#08776b')}</div></section>
+      <section class="card"><div class="head"><h2>Tiempo muerto por área</h2></div><div class="body">${bars(dw.map(x=>[x.c.title,x.down]),'#c0392b',true)}</div></section>
     </div>
-    <section class="panel"><h2 class="sectionTitle">Principales motivos de tiempo muerto</h2>${bars(downGroup(all,'MOTIVO'),'#c0392b',true)}</section>
-    <div class="note" style="margin-top:4px">Último registro: ${esc(lastDate())}</div>`;
+    <section class="card"><div class="head"><h2>Principales motivos de tiempo muerto</h2></div><div class="body">${bars(downGroup(all,'MOTIVO'),'#c0392b',true)}</div></section>`;
 }
 
 /* ============================================================
@@ -367,13 +379,14 @@ function filterToolbar(d, forDashboard){
   const st = DB_FILTER[d] || (DB_FILTER[d]={from:'',to:'',key:'',val:''});
   const base = DATA[d]||[];
   const vals = st.key ? [...new Set(base.filter(r=>!empty(r[st.key])).map(r=>String(r[st.key])))].sort() : [];
-  return `<div class="panel filters tools">
-    <div class="field"><label>Desde</label><input type="date" value="${st.from}" onchange="DB_FILTER['${d}'].from=this.value;${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"></div>
-    <div class="field"><label>Hasta</label><input type="date" value="${st.to}" onchange="DB_FILTER['${d}'].to=this.value;${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"></div>
-    <div class="field"><label>Filtrar por</label><select onchange="DB_FILTER['${d}'].key=this.value;DB_FILTER['${d}'].val='';${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"><option value="">Sin filtro</option>${c.groups.map(k=>`<option value="${k}" ${st.key===k?'selected':''}>${esc(LABEL[k]||k)}</option>`).join('')}</select></div>
-    <div class="field"><label>Valor</label><select ${st.key?'':'disabled'} onchange="DB_FILTER['${d}'].val=this.value;${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"><option value="">Todos</option>${vals.map(v=>`<option ${st.val===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
-    <button class="btn secondary" onclick="delete DB_FILTER['${d}'];${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}">Restablecer</button>
-  </div>`;
+  const reRender = forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`;
+  return `<section class="card"><div class="head"><h2>Filtros</h2></div><div class="body" style="display:flex;gap:11px;flex-wrap:wrap;align-items:end">
+    <div class="field" style="max-width:160px"><label>Desde</label><input type="date" value="${st.from}" onchange="DB_FILTER['${d}'].from=this.value;${reRender}"></div>
+    <div class="field" style="max-width:160px"><label>Hasta</label><input type="date" value="${st.to}" onchange="DB_FILTER['${d}'].to=this.value;${reRender}"></div>
+    <div class="field" style="max-width:200px"><label>Filtrar por</label><select onchange="DB_FILTER['${d}'].key=this.value;DB_FILTER['${d}'].val='';${reRender}"><option value="">Sin filtro</option>${c.groups.map(k=>`<option value="${k}" ${st.key===k?'selected':''}>${esc(LABEL[k]||k)}</option>`).join('')}</select></div>
+    <div class="field" style="max-width:200px"><label>Valor</label><select ${st.key?'':'disabled'} onchange="DB_FILTER['${d}'].val=this.value;${reRender}"><option value="">Todos</option>${vals.map(v=>`<option ${st.val===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
+    <button type="button" class="light small" onclick="delete DB_FILTER['${d}'];${reRender}">Restablecer</button>
+  </div></section>`;
 }
 function trendChart(rs,key,color){
   let m={}; rs.forEach(r=>{ const k=dateKey(r.FECHA); if(k) m[k]=(m[k]||0)+num(r[key]); });
@@ -391,15 +404,15 @@ function renderAreaDashboard(d){
   const second = d==='Lavanderia'?['Total KGS',sum(r,'TOTAL KGS')]:d==='Cuadros'?['Procesos',unique(r,'PROCESO')]:d==='Ejemplos'?['Clientes',unique(r,'CLIENTE')]:['WO contabilizadas',unique(r,'NO. WO')];
   const fourth = c.down ? ['Tiempo muerto', time(down)] : ['Días con actividad', unique(r,'FECHA')];
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">${c.title}</h1><p class="desc">Detalle operativo.</p></div></div>
+    ${topBar(c.title, 'Detalle operativo.')}
     ${filterToolbar(d,true)}
     <div class="kpis">${kpi(c.metric,total,c.accent)}${kpi(second[0],second[1],c.accent)}${kpi('Registros',r.length,c.accent)}${kpi(fourth[0],fourth[1],c.accent)}</div>
-    <section class="panel"><h2 class="sectionTitle">Producción por fecha</h2><div class="chart"><canvas id="trend"></canvas></div></section>
-    ${c.groups.map(k=>`<section class="panel"><h2 class="sectionTitle">Detalle por ${esc(LABEL[k]||k)}</h2>${bars(group(r,k,c.value),c.accent)}</section>`).join('')}
-    ${c.down?`<section class="panel"><h2 class="sectionTitle">Tiempo muerto por motivo</h2>${bars(downGroup(r,'MOTIVO'),'#c0392b',true)}</section>`:''}`;
+    <section class="card"><div class="head"><h2>Producción por fecha</h2></div><div class="body"><div class="chart"><canvas id="trend"></canvas></div></div></section>
+    ${c.groups.map(k=>`<section class="card"><div class="head"><h2>Detalle por ${esc(LABEL[k]||k)}</h2></div><div class="body">${bars(group(r,k,c.value),c.accent)}</div></section>`).join('')}
+    ${c.down?`<section class="card"><div class="head"><h2>Tiempo muerto por motivo</h2></div><div class="body">${bars(downGroup(r,'MOTIVO'),'#c0392b',true)}</div></section>`:''}`;
   trendChart(r,c.value,c.accent);
 }
-function kpi(l,v,a){ return `<div class="kpi" style="--accent:${a}"><div class="klabel label">${esc(l)}</div><div class="value">${typeof v==='string'?esc(v):fmt(v)}</div></div>`; }
+function kpi(l,v,a){ return `<div class="kpi" style="--accent:${a}"><div class="lab">${esc(l)}</div><div class="val">${typeof v==='string'?esc(v):fmt(v)}</div></div>`; }
 
 /* ============================================================
    BASE DE DATOS
@@ -407,10 +420,10 @@ function kpi(l,v,a){ return `<div class="kpi" style="--accent:${a}"><div class="
 function renderDB(d){
   const c = CFG[d], r = sortDB(d, dbFilterRows(d));
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Base de datos — ${c.title}</h1><p class="desc">Edita o elimina registros capturados. Los cambios se guardan de inmediato.</p></div></div>
+    ${topBar('Base de datos — '+c.title, 'Edita o elimina registros capturados. Los cambios se guardan de inmediato.')}
     ${filterToolbar(d,false)}
     <div id="dbEditBox"></div>
-    <section class="panel"><h2 class="sectionTitle">Registros (${fmt(r.length)})</h2>${dbTable(d,r)}</section>`;
+    <section class="card"><div class="head"><h2>Registros</h2><p>${fmt(r.length)} en total</p></div><div class="wrap">${dbTable(d,r)}</div></section>`;
 }
 function sortDB(d, rows){
   const st = EDIT_FOLIO['_sort_'+d] || {key:'FOLIO', dir:'desc'};
@@ -431,22 +444,24 @@ function dbTable(d, rows){
   if(!rows.length) return '<div class="empty">Sin registros para estos filtros.</div>';
   const cols = CFG[d].fields;
   const st = EDIT_FOLIO['_sort_'+d] || {};
-  return `<div class="tableWrap"><table class="t"><thead><tr><th onclick="toggleDBSort('${d}','FOLIO')">Folio${st.key==='FOLIO'?(st.dir==='asc'?' ▲':' ▼'):''}</th>${cols.map(c=>`<th onclick="toggleDBSort('${d}','${esc(c)}')">${esc(LABEL[c]||c)}${st.key===c?(st.dir==='asc'?' ▲':' ▼'):''}</th>`).join('')}<th>Acciones</th></tr></thead><tbody>${rows.map(r=>{
+  return `<table><thead><tr><th onclick="toggleDBSort('${d}','FOLIO')">Folio${st.key==='FOLIO'?(st.dir==='asc'?' ▲':' ▼'):''}</th>${cols.map(c=>`<th onclick="toggleDBSort('${d}','${esc(c)}')">${esc(LABEL[c]||c)}${st.key===c?(st.dir==='asc'?' ▲':' ▼'):''}</th>`).join('')}<th>Acciones</th></tr></thead><tbody>${rows.map(r=>{
     const isNum = c => typeof r[c]==='number';
-    return `<tr><td>${r.FOLIO}</td>${cols.map(c=>{ let v=r[c]; if(c==='FECHA') v=dateFmt(v); return `<td class="${isNum(c)&&c!=='FECHA'?'num':''}">${esc(v)}</td>`; }).join('')}<td class="rowActions"><button onclick="startEdit('${d}',${r.FOLIO})">Editar</button><button class="danger" onclick="removeRecord('${d}',${r.FOLIO})">Eliminar</button></td></tr>`;
-  }).join('')}</tbody></table></div>`;
+    return `<tr><td><b>${r.FOLIO}</b></td>${cols.map(c=>{ let v=r[c]; if(c==='FECHA') v=dateFmt(v); return `<td class="${isNum(c)&&c!=='FECHA'?'num':''}">${esc(v)}</td>`; }).join('')}<td class="rowActions"><button type="button" class="light small" onclick="startEdit('${d}',${r.FOLIO})">Editar</button><button type="button" class="danger small" onclick="removeRecord('${d}',${r.FOLIO})">Eliminar</button></td></tr>`;
+  }).join('')}</tbody></table>`;
 }
 function startEdit(d, folio){
   const row = (DATA[d]||[]).find(r=>Number(r.FOLIO)===Number(folio));
   if(!row) return;
   const c = CFG[d];
   document.getElementById('dbEditBox').innerHTML = `
-    <div class="panel form"><h2 class="sectionTitle">Editando folio ${folio}</h2>
-      <div class="formGrid" id="editForm">${c.fields.map((f,i)=>fieldControl(d,f,row[f],'e_'+i).replace(/id="f_/g,'id="e_')).join('')}</div>
-      <div style="margin-top:14px;display:flex;gap:10px">
-        <button class="btn primary" onclick="saveEdit('${d}',${folio})">Guardar cambios</button>
-        <button class="btn secondary" onclick="document.getElementById('dbEditBox').innerHTML=''">Cancelar</button>
-      </div></div>`;
+    <section class="card"><div class="head"><h2>Editando folio ${folio}</h2></div>
+      <form class="body" onsubmit="return false">
+        <div class="formGrid" id="editForm">${c.fields.map((f,i)=>fieldControl(d,f,row[f],'e_'+i).replace(/id="f_/g,'id="e_')).join('')}</div>
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <button class="primary" onclick="saveEdit('${d}',${folio})">Guardar cambios</button>
+          <button type="button" class="light" onclick="document.getElementById('dbEditBox').innerHTML=''">Cancelar</button>
+        </div>
+      </form></section>`;
 }
 function saveEdit(d, folio){
   const fields = {};
@@ -465,19 +480,26 @@ function removeRecord(d, folio){
 }
 
 /* ============================================================
-   ADMINISTRACIÓN — CATÁLOGOS
+   ADMINISTRACIÓN — CATÁLOGOS (seccionado por área)
 ============================================================ */
 function renderAdmin(){
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Administración de catálogos</h1><p class="desc">Estos valores alimentan los menús desplegables de Captura. Desactivar un valor lo oculta sin borrar el historial que ya lo usa.</p></div></div>
-    <div class="panel">
-      <div class="catTabs tabs">${CATALOG_TYPES.map(t=>`<button class="${CAT_TYPE===t?'active on':''}" onclick="setCatType('${t}')">${esc(CATALOG_LABELS[t]||t)}</button>`).join('')}</div>
-      <div class="formRow" style="margin-bottom:14px;max-width:420px">
-        <div class="field" style="flex:1"><label>Nuevo valor</label><input id="newCatValue" type="text" placeholder="Escribe y agrega…"></div>
-        <button class="btn primary" onclick="addCatValue()">Agregar</button>
+    ${topBar('Administración de catálogos', 'Estos valores alimentan los menús desplegables de Captura. Desactivar un valor lo oculta sin borrar el historial que ya lo usa.')}
+    <section class="card">
+      <div class="adminGrid">
+        <div class="catNav">
+          ${CAT_GROUPS.map(g=>`<div class="group">${esc(g.label)}</div><nav>${g.types.map(t=>`<a class="${CAT_TYPE===t?'active':''}" onclick="setCatType('${t}')">${esc(CATALOG_LABELS[t]||t)}</a>`).join('')}</nav>`).join('')}
+        </div>
+        <div class="catBody">
+          <div class="head" style="padding:0 0 14px;border-bottom:0"><h2 id="catTitle">${esc(CATALOG_LABELS[CAT_TYPE]||CAT_TYPE)}</h2></div>
+          <div class="formRow" style="max-width:420px">
+            <div class="field" style="flex:1"><label>Nuevo valor</label><input id="newCatValue" type="text" placeholder="Escribe y agrega…"></div>
+            <button class="primary" onclick="addCatValue()">Agregar</button>
+          </div>
+          <div class="catList" id="catList"></div>
+        </div>
       </div>
-      <div class="catList" id="catList"></div>
-    </div>`;
+    </section>`;
   renderCatList();
 }
 function setCatType(t){ CAT_TYPE=t; renderAdmin(); }
@@ -486,8 +508,8 @@ function renderCatList(){
   document.getElementById('catList').innerHTML = items.length ? items.map(o=>`
     <div class="catItem ${o.activo?'':'inactive'}"><span>${esc(o.valor)}</span>
       <span style="display:flex;gap:8px;align-items:center">
-        <button class="toggle ${o.activo?'on':'off'}" onclick="toggleCat('${esc(o.valor).replace(/'/g,"\\'")}', ${!o.activo})">${o.activo?'Activo':'Inactivo'}</button>
-        <button class="rowActions" style="background:#fbe6e3;color:var(--danger);border:0;border-radius:6px;padding:5px 9px;font-size:11px;cursor:pointer" onclick="deleteCat('${esc(o.valor).replace(/'/g,"\\'")}')">Eliminar</button>
+        <button type="button" class="toggle ${o.activo?'on':'off'}" onclick="toggleCat('${esc(o.valor).replace(/'/g,"\\'")}', ${!o.activo})">${o.activo?'Activo':'Inactivo'}</button>
+        <button type="button" class="danger small" onclick="deleteCat('${esc(o.valor).replace(/'/g,"\\'")}')">Eliminar</button>
       </span></div>`).join('') : '<div class="empty">Sin valores en este catálogo todavía.</div>';
 }
 function addCatValue(){
@@ -523,11 +545,11 @@ function refreshCatalogs(){
 function refresh(){ document.getElementById('view').innerHTML='<div class="empty">Cargando…</div>'; loadAll().then(render); }
 
 if(API_URL.indexOf('PON_AQUI') === 0 || !API_URL){
-  document.getElementById('view').innerHTML = '<div class="panel"><b>Falta configurar la API.</b><div class="note" style="margin-top:8px">Edita la constante API_URL al inicio del archivo con la URL /exec de tu Web App de Apps Script.</div></div>';
+  document.getElementById('view').innerHTML = '<section class="card"><div class="body"><b>Falta configurar la API.</b><div class="note" style="margin-top:8px">Edita la constante API_URL al inicio del archivo con la URL /exec de tu Web App de Apps Script.</div></div></section>';
 } else {
   modulesNav();
   document.getElementById('view').innerHTML = '<div class="empty">Cargando…</div>';
-  loadAll().then(render).catch(()=>{ document.getElementById('view').innerHTML = '<div class="panel"><b>No se pudo conectar con la API.</b><div class="note" style="margin-top:8px">Revisa que el Web App esté desplegado con acceso "Cualquier usuario" y que la URL en API_URL sea correcta.</div></div>'; });
+  loadAll().then(render).catch(()=>{ document.getElementById('view').innerHTML = '<section class="card"><div class="body"><b>No se pudo conectar con la API.</b><div class="note" style="margin-top:8px">Revisa que el Web App esté desplegado con acceso "Cualquier usuario" y que la URL en API_URL sea correcta.</div></div></section>'; });
 }
 </script>
 </body></html>
