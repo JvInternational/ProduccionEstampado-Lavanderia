@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);background-image:radial-gradient(1200px 600px
 h1,h2,.title,.sectionTitle{font-family:'Poppins','Inter',sans-serif}
 .app{display:flex;min-height:100vh}
 .side{width:236px;background:linear-gradient(180deg,var(--side),var(--side2));padding:20px 14px;color:#cfdbd7;position:sticky;top:0;height:100vh;overflow-y:auto;box-shadow:4px 0 24px #00000022}
-.logoBox{height:60px;background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #00000030}
+.logoBox,.brand{height:60px;background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #00000030}
 .logoBox img{max-height:100%;max-width:100%;object-fit:contain}
 .logoFallback{font-family:'Poppins',sans-serif;font-weight:800;color:#08776b;letter-spacing:.4px;font-size:13.5px;text-align:center;line-height:1.25}
 .brandLine{height:2px;margin:14px 2px 6px;background:linear-gradient(90deg,var(--lime),transparent)}
@@ -20,7 +20,7 @@ h1,h2,.title,.sectionTitle{font-family:'Poppins','Inter',sans-serif}
 .modules button{border:0;background:none;color:#aebcb7;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;transition:background .15s,color .15s;display:flex;align-items:center;gap:8px}
 .modules button.active{background:linear-gradient(90deg,var(--green),#0a9284);color:#fff;box-shadow:0 3px 10px #08776b55}
 .modules button:not(.active):hover{background:#1e332f;color:#fff}
-.sideLabel{font-size:9.5px;letter-spacing:1.4px;color:#7f928c;margin:20px 9px 8px;text-transform:uppercase;font-weight:700}
+.sideLabel,.group{font-size:9.5px;letter-spacing:1.4px;color:#7f928c;margin:20px 9px 8px;text-transform:uppercase;font-weight:700}
 .nav{display:grid;gap:3px}
 .nav button{border:0;background:none;color:#aebcb7;text-align:left;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13px;transition:background .15s,color .15s}
 .nav button.active{background:#21342f;color:var(--lime);font-weight:700}
@@ -55,11 +55,11 @@ h1,h2,.title,.sectionTitle{font-family:'Poppins','Inter',sans-serif}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
 .kpi{padding:16px 17px;border:1px solid var(--line);border-left:5px solid var(--accent);transition:transform .15s}
 .kpi:hover{transform:translateY(-2px)}
-.kpi .klabel{font-size:10.5px;color:#7c8c87;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.kpi .klabel,.kpi .label{font-size:10.5px;color:#7c8c87;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
 .kpi .value{font:800 24px 'Poppins',ui-monospace,Consolas;margin-top:9px;color:#0e241f}
 .bars{display:grid;gap:11px}
-.bar{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:11px;font-size:12.5px}
-.bar .val{font:700 12px ui-monospace,Consolas;text-align:right;color:#0e241f}
+.barRow{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:11px;font-size:12.5px}
+.barRow .val{font:700 12px ui-monospace,Consolas;text-align:right;color:#0e241f}
 .track{height:8px;background:#eef2f0;border-radius:10px;overflow:hidden}
 .fill{height:100%;border-radius:10px;background-image:linear-gradient(90deg,currentColor,currentColor)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -86,10 +86,10 @@ table.t tbody tr:hover{background:#eef6f3}
 .rowActions button:hover{background:#dfeae5}
 .rowActions button.danger{background:#fbe6e3;color:var(--danger)}
 .rowActions button.danger:hover{background:#f6d2cc}
-.catTabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-.catTabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-weight:600;color:#3a4e48;transition:all .15s}
-.catTabs button:hover{border-color:var(--green)}
-.catTabs button.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 8px #08776b40}
+.catTabs,.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.catTabs button,.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-weight:600;color:#3a4e48;transition:all .15s}
+.catTabs button:hover,.tabs button:hover{border-color:var(--green)}
+.catTabs button.active,.tabs button.on{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 8px #08776b40}
 .catList{display:grid;gap:7px}
 .catItem{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:13px;transition:background .15s}
 .catItem:hover{background:#fafcfb}
@@ -97,18 +97,20 @@ table.t tbody tr:hover{background:#eef6f3}
 .toggle{border:0;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer}
 .toggle.on{background:#e4f5ec;color:#1d6b4a}
 .toggle.off{background:#f1f1f1;color:#777}
+.status{font-size:11.5px;font-weight:700;color:#0b5f55;white-space:nowrap}
 @media(max-width:1100px){.side{width:196px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.app{display:block}.side{width:100%;height:auto;position:static}.main{padding:14px}.areas,.kpis,.two,.formGrid{grid-template-columns:1fr}.top{display:block}}
-</style></head>
+</style>
+<link rel="stylesheet" href="jv-pro.css"></head>
 <body><div class="app">
 <aside class="side">
-  <div class="logoBox">
+  <div class="logoBox brand">
     <img src="Logo_JV International.png" alt="JV International"
       onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;logoFallback&quot;>JV<br>INTERNATIONAL</div>'">
   </div>
   <div class="brandLine"></div>
   <div class="modules" id="modules"></div>
-  <div class="sideLabel" id="subNavLabel">Área</div>
+  <div class="sideLabel group" id="subNavLabel">Área</div>
   <div class="nav" id="nav"></div>
 </aside>
 <main id="view" class="main"></main>
@@ -128,11 +130,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwz3o2OvH6kJwGzFnPDUZMh
 const CFG = {
  Estampado:{title:'Estampado',value:'TOTAL',metric:'Piezas trabajadas',accent:'#08776b',
    fields:['FECHA','NO. WO','ESTILO','CANT. COLORES','TIPO DE PRENDA','TIPO DE HIT','NO. MAQUINA','TOTAL','ESPECIALIDAD','TIEMPO MUERTO (MINS)','MOTIVO'],
-   catalogByField:{'ESTILO':'Estilo','NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda','TIPO DE HIT':'TipoHit','ESPECIALIDAD':'Especialidad','MOTIVO':'Motivo'},
+   catalogByField:{'ESTILO':'Estilo','NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda_Estampado','TIPO DE HIT':'TipoHit','ESPECIALIDAD':'Especialidad','MOTIVO':'Motivo_Estampado'},
    groups:['NO. MAQUINA','TIPO DE PRENDA','TIPO DE HIT','ESPECIALIDAD'],down:true},
  Neck:{title:'Neck',value:'TOTAL',metric:'Total de piezas',accent:'#3c6e8f',
    fields:['FECHA','NO. WO','ESTILO','TIPO DE PRENDA','NO. MAQUINA','TOTAL','COMENTARIOS'],
-   catalogByField:{'ESTILO':'Estilo','NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda'},
+   catalogByField:{'ESTILO':'Estilo','NO. MAQUINA':'Maquina','TIPO DE PRENDA':'TipoPrenda_Neck'},
    groups:['NO. MAQUINA','TIPO DE PRENDA']},
  Cuadros:{title:'Cuadros',value:'CANT. CUADROS',metric:'Total de cuadros',accent:'#4a55a8',
    fields:['FECHA','NO. WO','CANT. CUADROS','PROCESO','ESPECIALIDAD','DEPT'],
@@ -140,7 +142,7 @@ const CFG = {
    groups:['PROCESO','ESPECIALIDAD','DEPT']},
  Empaque:{title:'Empaque',value:'TOTAL',metric:'Total de piezas',accent:'#c9762f',
    fields:['FECHA','NO. WO','ESTILO','TIPO DE PRENDA','TIPO DE EMPAQUE','TOTAL','TIEMPO MUERTO','MOTIVO'],
-   catalogByField:{'ESTILO':'Estilo','TIPO DE PRENDA':'TipoPrenda','TIPO DE EMPAQUE':'TipoEmpaque','MOTIVO':'Motivo'},
+   catalogByField:{'ESTILO':'Estilo','TIPO DE PRENDA':'TipoPrenda_Empaque','TIPO DE EMPAQUE':'TipoEmpaque','MOTIVO':'Motivo_Empaque'},
    groups:['TIPO DE EMPAQUE','TIPO DE PRENDA'],down:true},
  Ejemplos:{title:'Ejemplos',value:'PRENDAS',metric:'Prendas',accent:'#8a5cb0',
    fields:['FECHA','CLIENTE','NO. FOLDER','ESTILO','CUADROS','TIENDA','TIPO DE HIT','PRENDAS','DEPTO','ESPECIALIDAD','NOTAS'],
@@ -148,7 +150,7 @@ const CFG = {
    groups:['DEPTO','CLIENTE','TIENDA','ESPECIALIDAD']},
  Lavanderia:{title:'Lavandería',value:'CANTIDAD DE PIEZAS',metric:'Cantidad de piezas',accent:'#3f7d3a',
    fields:['FECHA','NO. WO','TIPO DE PRENDA','TIPO DE PROCESO','COLOR','CANTIDAD DE PIEZAS','NO. MAQUINA','TOTAL KGS','HORA DE COMIENZO','HORA DE TERMINADO','TIEMPO MUERTO (MINS)','MOTIVO','COMENTARIOS'],
-   catalogByField:{'TIPO DE PRENDA':'TipoPrenda','TIPO DE PROCESO':'TipoProceso','COLOR':'Color','NO. MAQUINA':'Maquina','MOTIVO':'Motivo'},
+   catalogByField:{'TIPO DE PRENDA':'TipoPrenda_Lavanderia','TIPO DE PROCESO':'TipoProceso','COLOR':'Color','NO. MAQUINA':'Maquina','MOTIVO':'Motivo_Lavanderia'},
    groups:['NO. MAQUINA','TIPO DE PRENDA','TIPO DE PROCESO','COLOR'],down:true}
 };
 const DEPTS = Object.keys(CFG);
@@ -158,8 +160,20 @@ const NUM_FIELDS = new Set(['CANT. COLORES','TOTAL','TIEMPO MUERTO (MINS)','TIEM
 const DATE_FIELDS = new Set(['FECHA']);
 const TIME_FIELDS = new Set(['HORA DE COMIENZO','HORA DE TERMINADO']);
 const TEXTAREA_FIELDS = new Set(['COMENTARIOS','NOTAS']);
-const CATALOG_TYPES = ['Estilo','Maquina','TipoPrenda','TipoHit','Especialidad','Motivo','Proceso','Departamento','TipoEmpaque','TipoProceso','Color','Cliente','Tienda'];
-const CATALOG_LABELS = {Estilo:'Estilos',Maquina:'Máquinas',TipoPrenda:'Tipos de prenda',TipoHit:'Tipos de hit',Especialidad:'Especialidades',Motivo:'Motivos de tiempo muerto',Proceso:'Procesos (Cuadros)',Departamento:'Departamentos',TipoEmpaque:'Tipos de empaque',TipoProceso:'Tipos de proceso (Lavandería)',Color:'Colores',Cliente:'Clientes',Tienda:'Tiendas'};
+const CATALOG_TYPES = [
+  'Estilo','Maquina','TipoHit','Especialidad','Proceso','Departamento','TipoEmpaque','TipoProceso','Color','Cliente','Tienda',
+  'TipoPrenda_Estampado','TipoPrenda_Neck','TipoPrenda_Empaque','TipoPrenda_Lavanderia',
+  'Motivo_Estampado','Motivo_Empaque','Motivo_Lavanderia'
+];
+const CATALOG_LABELS = {
+  Estilo:'Estilos',Maquina:'Máquinas',TipoHit:'Tipos de hit',Especialidad:'Especialidades',
+  Proceso:'Procesos (Cuadros)',Departamento:'Departamentos',TipoEmpaque:'Tipos de empaque',
+  TipoProceso:'Tipos de proceso (Lavandería)',Color:'Colores',Cliente:'Clientes',Tienda:'Tiendas',
+  TipoPrenda_Estampado:'Tipos de prenda — Estampado',TipoPrenda_Neck:'Tipos de prenda — Neck',
+  TipoPrenda_Empaque:'Tipos de prenda — Empaque',TipoPrenda_Lavanderia:'Tipos de prenda — Lavandería',
+  Motivo_Estampado:'Motivos de tiempo muerto — Estampado',Motivo_Empaque:'Motivos de tiempo muerto — Empaque',
+  Motivo_Lavanderia:'Motivos de tiempo muerto — Lavandería'
+};
 
 /* ============================================================
    ESTADO
@@ -277,12 +291,12 @@ function quickAddCatalog(tipo, selectId){
 function renderCaptura(){
   const c = CFG[AREA];
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Captura — ${c.title}</h1><div class="desc">Completa el formulario y guarda. El registro queda disponible de inmediato en el Dashboard y la Base de datos.</div></div></div>
+    <div class="top"><div><h1 class="title">Captura — ${c.title}</h1><p class="desc">Completa el formulario y guarda. El registro queda disponible de inmediato en el Dashboard y la Base de datos.</p></div><span class="status">● Captura en vivo</span></div>
     <div id="captMsg"></div>
-    <div class="panel">
+    <div class="panel form">
       <div class="formGrid" id="captForm">${c.fields.map((f,i)=>fieldControl(AREA,f,f==='FECHA'?todayISO():'',i)).join('')}</div>
       <div style="margin-top:16px;display:flex;gap:10px">
-        <button class="btn" onclick="submitCaptura()">Guardar captura</button>
+        <button class="btn primary" onclick="submitCaptura()">Guardar captura</button>
         <button class="btn secondary" onclick="renderCaptura()">Limpiar</button>
       </div>
     </div>`;
@@ -293,19 +307,19 @@ function submitCaptura(){
   const missing = required.filter(f=>empty(fields[f]));
   const msg = document.getElementById('captMsg');
   if(missing.length){
-    msg.innerHTML = `<div class="msg err">Faltan campos: ${missing.map(f=>esc(LABEL[f]||f)).join(', ')}</div>`;
+    msg.innerHTML = `<div class="msg error">Faltan campos: ${missing.map(f=>esc(LABEL[f]||f)).join(', ')}</div>`;
     return;
   }
   apiPost({action:'create', section:AREA, fields}).then(res=>{
-    if(res.error){ msg.innerHTML = `<div class="msg err">${esc(res.error)}</div>`; return; }
+    if(res.error){ msg.innerHTML = `<div class="msg error">${esc(res.error)}</div>`; return; }
     loadAll().then(()=>{
-      msg.innerHTML = `<div class="msg ok">Registro guardado (folio ${res.folio}).</div>`;
+      msg.innerHTML = `<div class="msg success">Registro guardado (folio ${res.folio}).</div>`;
       const keepDate = fields['FECHA'];
       renderCaptura();
-      document.getElementById('captMsg').innerHTML = `<div class="msg ok">Registro guardado (folio ${res.folio}).</div>`;
+      document.getElementById('captMsg').innerHTML = `<div class="msg success">Registro guardado (folio ${res.folio}).</div>`;
       if(keepDate && document.getElementById('f_0')) document.getElementById('f_0').value = keepDate;
     });
-  }).catch(()=>{ msg.innerHTML = `<div class="msg err">No se pudo conectar con el servidor. Verifica la URL de la API.</div>`; });
+  }).catch(()=>{ msg.innerHTML = `<div class="msg error">No se pudo conectar con el servidor. Verifica la URL de la API.</div>`; });
 }
 
 /* ============================================================
@@ -314,7 +328,7 @@ function submitCaptura(){
 function downtime(rs){ return rs.reduce((s,r)=>s+num(r['TIEMPO MUERTO (MINS)'])+num(r['TIEMPO MUERTO']),0); }
 function group(rs,key,value){ let m={}; rs.forEach(r=>{ let k=empty(r[key])?(EMPTY[key]||'Sin información'):String(r[key]).trim(); m[k]=(m[k]||0)+num(r[value]); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
 function downGroup(rs,key){ let m={}; rs.forEach(r=>{ let v=num(r['TIEMPO MUERTO (MINS)'])+num(r['TIEMPO MUERTO']); if(v){ let k=empty(r[key])?(EMPTY[key]||'Sin información'):String(r[key]).trim(); m[k]=(m[k]||0)+v; } }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
-function bars(a,color,timeMode){ let mx=a[0]?.[1]||1; return `<div class="bars">${a.slice(0,10).map(([k,v])=>`<div class="bar"><div>${esc(k)}</div><div class="track"><div class="fill" style="width:${v/mx*100}%;background:${color}"></div></div><div class="val">${timeMode?time(v):fmt(v)}</div></div>`).join('')||'<div class="empty">Sin datos</div>'}</div>`; }
+function bars(a,color,timeMode){ let mx=a[0]?.[1]||1; return `<div class="bars">${a.slice(0,10).map(([k,v])=>`<div class="barRow"><div>${esc(k)}</div><div class="track"><div class="fill" style="width:${v/mx*100}%;background:${color}"></div></div><div class="val">${timeMode?time(v):fmt(v)}</div></div>`).join('')||'<div class="empty">Sin datos</div>'}</div>`; }
 function lastDate(){ let all=DEPTS.flatMap(d=>(DATA[d]||[]).map(r=>dateKey(r.FECHA)).filter(Boolean)); return all.length?dateFmt(all.sort().at(-1)):'—'; }
 
 function renderGeneral(){
@@ -324,8 +338,8 @@ function renderGeneral(){
   const td = s.reduce((z,x)=>z+x.down,0);
   const all = s.flatMap(x=>x.r);
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Dashboard de Producción</h1><div class="desc">Datos en vivo, capturados desde la web.</div></div>
-      <div class="tools"><button class="btn secondary" onclick="refresh()">↻ Actualizar</button></div></div>
+    <div class="top"><div><h1 class="title">Dashboard de Producción</h1><p class="desc">Datos en vivo, capturados desde la web.</p></div>
+      <div class="tools"><span class="status">● ${fmt(all.length)} registros vivos</span><button class="btn secondary" onclick="refresh()">↻ Actualizar</button></div></div>
     <section class="panel"><h2 class="sectionTitle">Áreas de producción</h2><div class="areas">${s.map(x=>`<article class="card area" style="--accent:${x.c.accent}" onclick="setModule('Dashboard');setArea('${x.d}')"><b>${x.c.title.toUpperCase()}</b><div class="value">${fmt(x.total)}</div><div class="note">${fmt(x.r.length)} registros</div></article>`).join('')}</div></section>
     <div class="two">
       <section class="panel"><h2 class="sectionTitle">Producción total por área</h2>${bars(prod.map(x=>[x.c.title,x.total]),'#08776b')}</section>
@@ -353,7 +367,7 @@ function filterToolbar(d, forDashboard){
   const st = DB_FILTER[d] || (DB_FILTER[d]={from:'',to:'',key:'',val:''});
   const base = DATA[d]||[];
   const vals = st.key ? [...new Set(base.filter(r=>!empty(r[st.key])).map(r=>String(r[st.key])))].sort() : [];
-  return `<div class="panel tools">
+  return `<div class="panel filters tools">
     <div class="field"><label>Desde</label><input type="date" value="${st.from}" onchange="DB_FILTER['${d}'].from=this.value;${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"></div>
     <div class="field"><label>Hasta</label><input type="date" value="${st.to}" onchange="DB_FILTER['${d}'].to=this.value;${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"></div>
     <div class="field"><label>Filtrar por</label><select onchange="DB_FILTER['${d}'].key=this.value;DB_FILTER['${d}'].val='';${forDashboard?`renderAreaDashboard('${d}')`:`renderDB('${d}')`}"><option value="">Sin filtro</option>${c.groups.map(k=>`<option value="${k}" ${st.key===k?'selected':''}>${esc(LABEL[k]||k)}</option>`).join('')}</select></div>
@@ -377,7 +391,7 @@ function renderAreaDashboard(d){
   const second = d==='Lavanderia'?['Total KGS',sum(r,'TOTAL KGS')]:d==='Cuadros'?['Procesos',unique(r,'PROCESO')]:d==='Ejemplos'?['Clientes',unique(r,'CLIENTE')]:['WO contabilizadas',unique(r,'NO. WO')];
   const fourth = c.down ? ['Tiempo muerto', time(down)] : ['Días con actividad', unique(r,'FECHA')];
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">${c.title}</h1><div class="desc">Detalle operativo.</div></div></div>
+    <div class="top"><div><h1 class="title">${c.title}</h1><p class="desc">Detalle operativo.</p></div></div>
     ${filterToolbar(d,true)}
     <div class="kpis">${kpi(c.metric,total,c.accent)}${kpi(second[0],second[1],c.accent)}${kpi('Registros',r.length,c.accent)}${kpi(fourth[0],fourth[1],c.accent)}</div>
     <section class="panel"><h2 class="sectionTitle">Producción por fecha</h2><div class="chart"><canvas id="trend"></canvas></div></section>
@@ -385,7 +399,7 @@ function renderAreaDashboard(d){
     ${c.down?`<section class="panel"><h2 class="sectionTitle">Tiempo muerto por motivo</h2>${bars(downGroup(r,'MOTIVO'),'#c0392b',true)}</section>`:''}`;
   trendChart(r,c.value,c.accent);
 }
-function kpi(l,v,a){ return `<div class="kpi" style="--accent:${a}"><div class="klabel">${esc(l)}</div><div class="value">${typeof v==='string'?esc(v):fmt(v)}</div></div>`; }
+function kpi(l,v,a){ return `<div class="kpi" style="--accent:${a}"><div class="klabel label">${esc(l)}</div><div class="value">${typeof v==='string'?esc(v):fmt(v)}</div></div>`; }
 
 /* ============================================================
    BASE DE DATOS
@@ -393,7 +407,7 @@ function kpi(l,v,a){ return `<div class="kpi" style="--accent:${a}"><div class="
 function renderDB(d){
   const c = CFG[d], r = sortDB(d, dbFilterRows(d));
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Base de datos — ${c.title}</h1><div class="desc">Edita o elimina registros capturados. Los cambios se guardan de inmediato.</div></div></div>
+    <div class="top"><div><h1 class="title">Base de datos — ${c.title}</h1><p class="desc">Edita o elimina registros capturados. Los cambios se guardan de inmediato.</p></div></div>
     ${filterToolbar(d,false)}
     <div id="dbEditBox"></div>
     <section class="panel"><h2 class="sectionTitle">Registros (${fmt(r.length)})</h2>${dbTable(d,r)}</section>`;
@@ -427,10 +441,10 @@ function startEdit(d, folio){
   if(!row) return;
   const c = CFG[d];
   document.getElementById('dbEditBox').innerHTML = `
-    <div class="panel"><h2 class="sectionTitle">Editando folio ${folio}</h2>
+    <div class="panel form"><h2 class="sectionTitle">Editando folio ${folio}</h2>
       <div class="formGrid" id="editForm">${c.fields.map((f,i)=>fieldControl(d,f,row[f],'e_'+i).replace(/id="f_/g,'id="e_')).join('')}</div>
       <div style="margin-top:14px;display:flex;gap:10px">
-        <button class="btn" onclick="saveEdit('${d}',${folio})">Guardar cambios</button>
+        <button class="btn primary" onclick="saveEdit('${d}',${folio})">Guardar cambios</button>
         <button class="btn secondary" onclick="document.getElementById('dbEditBox').innerHTML=''">Cancelar</button>
       </div></div>`;
 }
@@ -455,12 +469,12 @@ function removeRecord(d, folio){
 ============================================================ */
 function renderAdmin(){
   document.getElementById('view').innerHTML = `
-    <div class="top"><div><h1 class="title">Administración de catálogos</h1><div class="desc">Estos valores alimentan los menús desplegables de Captura. Desactivar un valor lo oculta sin borrar el historial que ya lo usa.</div></div></div>
+    <div class="top"><div><h1 class="title">Administración de catálogos</h1><p class="desc">Estos valores alimentan los menús desplegables de Captura. Desactivar un valor lo oculta sin borrar el historial que ya lo usa.</p></div></div>
     <div class="panel">
-      <div class="catTabs">${CATALOG_TYPES.map(t=>`<button class="${CAT_TYPE===t?'active':''}" onclick="setCatType('${t}')">${esc(CATALOG_LABELS[t]||t)}</button>`).join('')}</div>
+      <div class="catTabs tabs">${CATALOG_TYPES.map(t=>`<button class="${CAT_TYPE===t?'active on':''}" onclick="setCatType('${t}')">${esc(CATALOG_LABELS[t]||t)}</button>`).join('')}</div>
       <div class="formRow" style="margin-bottom:14px;max-width:420px">
         <div class="field" style="flex:1"><label>Nuevo valor</label><input id="newCatValue" type="text" placeholder="Escribe y agrega…"></div>
-        <button class="btn" onclick="addCatValue()">Agregar</button>
+        <button class="btn primary" onclick="addCatValue()">Agregar</button>
       </div>
       <div class="catList" id="catList"></div>
     </div>`;
